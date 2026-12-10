@@ -1,0 +1,595 @@
+
+/* =====================================================
+   VINOS & TEQUILAS
+   DISEÑO PREMIUM MODERNO Y ELEGANTE
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&family=Fraunces:wght@500;600;700;800&display=swap');
+
+:root {
+  --vino: #511b32;
+  --vino-claro: #79354d;
+  --vino-oscuro: #2b101b;
+  --vino-suave: #f5e9ed;
+
+  --oro: #c19a54;
+  --oro-claro: #ead6a9;
+
+  --crema: #faf7f1;
+  --blanco: #ffffff;
+  --verde: #45654f;
+
+  --texto: #302823;
+  --gris: #766d67;
+  --borde: #eee4d8;
+
+  --sombra: 0 12px 35px rgba(43,16,27,.09);
+  --sombra-hover: 0 22px 50px rgba(43,16,27,.16);
+}
+
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  font-family: 'Work Sans', Arial, sans-serif;
+  background: var(--crema);
+  color: var(--texto);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  color: var(--vino);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(36px, 5vw, 65px);
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 43px);
+}
+
+h3 {
+  font-size: 23px;
+}
+
+p {
+  color: var(--gris);
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =====================================================
+   SECCIONES GENERALES
+===================================================== */
+
+section:not(.hero) {
+  padding: 90px max(6%, calc((100% - 1250px)/2));
+  scroll-margin-top: 110px;
+}
+
+section:not(.hero) h1,
+section:not(.hero) h2 {
+  text-align: center;
+  margin: 0 auto 30px;
+  position: relative;
+}
+
+section:not(.hero) h2::after {
+  content: "";
+  display: block;
+  width: 75px;
+  height: 4px;
+  margin: 17px auto 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg,var(--oro),var(--oro-claro));
+}
+
+section:not(.hero) > p {
+  max-width: 800px;
+  margin: 0 auto 30px;
+  text-align: center;
+  line-height: 1.9;
+}
+
+/* =====================================================
+   PORTADA
+===================================================== */
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 90px 6%;
+  text-align: center;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(43,16,27,.93),
+      rgba(81,27,50,.77)
+    ),
+    url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=2000&q=85');
+
+  background-position: center;
+  background-size: cover;
+}
+
+.hero-contenido {
+  max-width: 950px;
+  animation: aparecer .9s ease both;
+}
+
+.hero h1,
+.hero h2 {
+  color: white;
+  margin-bottom: 25px;
+  text-shadow: 0 4px 18px rgba(0,0,0,.2);
+}
+
+.hero p {
+  color: #f6e9e8;
+  max-width: 750px;
+  margin: auto;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+/* =====================================================
+   BOTONES
+===================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 14px 29px;
+  border-radius: 35px;
+  border: 2px solid var(--vino);
+
+  background: var(--vino);
+  color: white;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  box-shadow: 0 7px 18px rgba(81,27,50,.15);
+  transition: all .3s ease;
+}
+
+.btn:hover {
+  background: var(--oro);
+  border-color: var(--oro);
+  color: var(--vino-oscuro);
+  transform: translateY(-5px);
+  box-shadow: var(--sombra-hover);
+}
+
+.btn-sec {
+  background: transparent;
+  border-color: var(--oro);
+  color: var(--vino);
+}
+
+.btn-sec:hover {
+  background: var(--oro);
+  color: var(--vino-oscuro);
+}
+
+.botones {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+/* =====================================================
+   TARJETAS
+===================================================== */
+
+.tarjeta,
+.producto-card,
+.servicio-card,
+.cliente-card,
+.fabricante-card,
+.testimonio-card {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 22px;
+  padding: 27px;
+  box-shadow: var(--sombra);
+  transition: all .35s ease;
+}
+
+.tarjeta:hover,
+.producto-card:hover,
+.servicio-card:hover,
+.cliente-card:hover,
+.fabricante-card:hover,
+.testimonio-card:hover {
+  transform: translateY(-9px);
+  box-shadow: var(--sombra-hover);
+  border-color: var(--oro);
+}
+
+.producto-card h3,
+.servicio-card h3,
+.cliente-card h3 {
+  margin: 18px 0 10px;
+}
+
+.producto-card p,
+.servicio-card p,
+.cliente-card p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =====================================================
+   IMÁGENES
+===================================================== */
+
+.producto-card img,
+.galeria-card img,
+.fabricante-card img {
+  width: 100%;
+  height: 245px;
+  object-fit: cover;
+  border-radius: 16px;
+  transition: transform .45s ease;
+}
+
+.producto-card,
+.fabricante-card,
+.galeria-card {
+  overflow: hidden;
+}
+
+.producto-card:hover img,
+.fabricante-card:hover img,
+.galeria-card:hover img {
+  transform: scale(1.06);
+}
+
+/* =====================================================
+   GALERÍA
+===================================================== */
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.galeria-card {
+  position: relative;
+  border-radius: 20px;
+  box-shadow: var(--sombra);
+  background: white;
+  overflow: hidden;
+  transition: .3s ease;
+}
+
+.galeria-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--sombra-hover);
+}
+
+.galeria-card img {
+  height: 280px;
+  border-radius: 0;
+}
+
+/* =====================================================
+   FORMULARIOS
+===================================================== */
+
+.formulario {
+  width: min(100%, 700px);
+  margin: 35px auto;
+  padding: 40px;
+
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 25px;
+
+  box-shadow: var(--sombra);
+}
+
+.formulario label {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--vino);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
+  padding: 15px 17px;
+
+  color: var(--texto);
+  background: #fffdf9;
+
+  border: 1px solid #ded3c8;
+  border-radius: 13px;
+  outline: none;
+
+  transition: .3s ease;
+}
+
+.formulario input:focus,
+.formulario textarea:focus,
+.formulario select:focus {
+  background: white;
+  border-color: var(--oro);
+  box-shadow: 0 0 0 4px rgba(193,154,84,.15);
+}
+
+.formulario textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.formulario button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* =====================================================
+   REDES SOCIALES
+===================================================== */
+
+.redes-sociales {
+  text-align: center;
+}
+
+.redes-sociales a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 9px;
+  padding: 13px 24px;
+
+  border-radius: 30px;
+  color: white;
+  background: var(--vino);
+
+  font-weight: 700;
+  box-shadow: var(--sombra);
+  transition: all .3s ease;
+}
+
+.redes-sociales a:hover {
+  background: var(--oro);
+  color: var(--vino-oscuro);
+  transform: translateY(-5px);
+}
+
+/* =====================================================
+   TESTIMONIOS
+===================================================== */
+
+.testimonio-card {
+  position: relative;
+  border-top: 4px solid var(--oro);
+}
+
+.testimonio-card p {
+  font-style: italic;
+  line-height: 1.9;
+}
+
+/* =====================================================
+   TABLAS
+===================================================== */
+
+table {
+  width: 100%;
+  margin: 30px auto;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+th {
+  padding: 17px;
+  color: white;
+  background: var(--vino);
+}
+
+td {
+  padding: 15px;
+  text-align: center;
+  border-bottom: 1px solid var(--borde);
+}
+
+tr:hover td {
+  background: var(--vino-suave);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+  padding: 50px 7%;
+  color: white;
+  text-align: center;
+  background:
+    linear-gradient(120deg,var(--vino-oscuro),var(--vino));
+  border-top: 4px solid var(--oro);
+}
+
+footer h2,
+footer h3 {
+  color: var(--oro-claro);
+}
+
+footer p {
+  color: #eadbdc;
+}
+
+/* =====================================================
+   SECCIONES ALTERNADAS
+===================================================== */
+
+.nosotros,
+.clientes,
+.testimonios,
+.galeria {
+  background: white;
+}
+
+.mision,
+.servicios,
+.fabricantes,
+.contacto,
+.redes-sociales,
+.privacidad {
+  background: var(--crema);
+}
+
+/* =====================================================
+   ANIMACIONES
+===================================================== */
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   RESPONSIVE - TABLETS
+===================================================== */
+
+@media (max-width: 900px) {
+  section:not(.hero) {
+    padding: 65px 5%;
+  }
+
+  .galeria {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .hero {
+    min-height: 570px;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE - CELULARES
+===================================================== */
+
+@media (max-width: 600px) {
+  section:not(.hero) {
+    padding: 55px 5%;
+  }
+
+  .hero {
+    min-height: 500px;
+    padding: 55px 5%;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .galeria {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .galeria-card img {
+    height: 240px;
+  }
+
+  .producto-card img,
+  .fabricante-card img {
+    height: 220px;
+  }
+
+  .formulario {
+    padding: 23px;
+  }
+
+  .btn {
+    padding: 12px 20px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 10px 6px;
+  }
+}
+
+/* RESPETAR PREFERENCIAS DE MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
