@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 
 function Articulos() {
-  const API = "http://localhost:3000/api/articulos";
-  const API_FABRICANTES = "http://localhost:3000/api/fabricantes";
+  const API = "https://tiendas-tequilas-vinos.onrender.com/api/articulos";
+  const API_FABRICANTES = "https://tiendas-tequilas-vinos.onrender.com/api/fabricantes";
 
   const [articulos, setArticulos] = useState([]);
   const [fabricantes, setFabricantes] = useState([]);
@@ -17,7 +17,6 @@ function Articulos() {
   const [error, setError] = useState("");
   const [cargando, setCargando] = useState(false);
 
-  // BUSQUEDA POR ID, NOMBRE O FABRICANTE
   const [textoBusqueda, setTextoBusqueda] = useState("");
   const [busqueda, setBusqueda] = useState("");
 
@@ -207,7 +206,6 @@ function Articulos() {
   // BUSCAR ARTICULOS POR ID, NOMBRE O FABRICANTE
   const buscarArticulos = (e) => {
     e.preventDefault();
-
     setBusqueda(textoBusqueda.trim().toLowerCase());
   };
 
@@ -226,7 +224,7 @@ function Articulos() {
     return fabricante ? fabricante.nombre : "Sin fabricante";
   };
 
-  // FILTRAR ARTICULOS POR ID, NOMBRE O FABRICANTE
+  // FILTRAR ARTICULOS
   const articulosFiltrados = articulos.filter((articulo) => {
     const idArticulo = String(articulo.idarticulo);
     const nombreArticulo = (articulo.nombre || "").toLowerCase();
@@ -459,7 +457,7 @@ function Articulos() {
             </div>
           </div>
 
-          {/* BUSCADOR POR ID */}
+          {/* BUSCADOR */}
           <form className="crud-busqueda" onSubmit={buscarArticulos}>
             <span>⌕</span>
 

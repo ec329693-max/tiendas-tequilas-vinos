@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 
 function Fabricantes() {
-  const API = "http://localhost:3000/api/fabricantes";
+  const API = "https://tiendas-tequilas-vinos.onrender.com/api/fabricantes";
 
   const [fabricantes, setFabricantes] = useState([]);
   const [nombre, setNombre] = useState("");
@@ -14,7 +14,6 @@ function Fabricantes() {
   const [error, setError] = useState("");
   const [cargando, setCargando] = useState(false);
 
-  // BUSQUEDA POR ID, NOMBRE O PAIS
   const [textoBusqueda, setTextoBusqueda] = useState("");
   const [busqueda, setBusqueda] = useState("");
 
@@ -180,7 +179,6 @@ function Fabricantes() {
   // BUSCAR FABRICANTES
   const buscarFabricantes = (e) => {
     e.preventDefault();
-
     setBusqueda(textoBusqueda.trim());
   };
 
@@ -391,7 +389,7 @@ function Fabricantes() {
             </div>
           </div>
 
-          {/* BUSCADOR POR ID, NOMBRE O PAIS */}
+          {/* BUSCADOR */}
           <form className="crud-busqueda" onSubmit={buscarFabricantes}>
             <span>⌕</span>
 
